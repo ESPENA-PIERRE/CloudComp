@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Computing Quiz</title>
+<style>
+  /* =============================================
+     DESIGN SYSTEM — CSS VARIABLES
+  ============================================= */
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --bg: #0b0e17;
+    --surface: #131724;
+    --surface2: #1a2035;
+    --border: #242b40;
+    --accent: #4f9eff;
+    --accent2: #a78bfa;
+    --green: #34d399;
+    --red: #f87171;
+    --yellow: #fbbf24;
+    --text: #e8eaf6;
+    --muted: #6b7280;
+    --radius: 12px;
+    --radius-lg: 18px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* =============================================
+     NAV
+  ============================================= */
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 24px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .nav-brand {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--accent);
+    margin-right: 12px;
+    white-space: nowrap;
+  }
+
+  .nav-btn {
+    padding: 7px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+
+  .nav-btn:hover { color: var(--text); border-color: var(--accent); }
+  .nav-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* =============================================
+     VIEWS (sections)
+  ============================================= */
+  .view { display: none; padding: 28px 20px; max-width: 860px; margin: 0 auto; }
+  .view.active { display: block; }
+
+  /* =============================================
+     HOME
+  ============================================= */
+  .home-hero {
+    text-align: center;
+    padding: 48px 0 32px;
+  }
+
+  .home-hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .home-hero h1 span { color: var(--accent); }
+
+  .home-hero p {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 480px;
+    margin: 0 auto 32px;
+  }
+
+  .quiz-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px 20px;
+    cursor: pointer;
+    transition: all .25s;
+    text-align: left;
+  }
+
+  .quiz-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(79,158,255,0.12);
+  }
+
+  .quiz-card .card-icon {
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+  }
+
+  .quiz-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+
+  .quiz-card p {
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  .quiz-card .card-count {
+    display: inline-block;
+    margin-top: 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    background: rgba(79,158,255,0.1);
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  /* =============================================
+     QUIZ VIEW
+  ============================================= */
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .quiz-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+  }
+
+  .quiz-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .2s;
+  }
+
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { opacity: 0.85; }
+
+  .btn-secondary {
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  .btn-danger { background: var(--red); color: #fff; }
+  .btn-danger:hover { opacity: 0.85; }
+
+  /* Timer */
+  .timer-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 16px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .timer-display {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.2rem;
+    color: var(--accent);
+    min-width: 72px;
+  }
+
+  .timer-running .timer-display { color: var(--green); }
+
+  .progress-label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-left: auto;
+  }
+
+  /* Progress bar */
+  .progress-track {
+    height: 4px;
+    background: var(--surface2);
+    border-radius: 4px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 4px;
+    transition: width .4s ease;
+  }
+
+  /* Question card */
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    margin-bottom: 16px;
+    animation: fadeUp .3s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .question-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .question-text {
+    font-size: 0.97rem;
+    font-weight: 500;
+    margin-bottom: 18px;
+    line-height: 1.55;
+  }
+
+  /* Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    cursor: pointer;
+    text-align: left;
+    transition: all .18s;
+    line-height: 1.45;
+    width: 100%;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: rgba(79,158,255,0.07);
+  }
+
+  .option-btn:disabled { cursor: default; }
+
+  .option-btn.correct {
+    border-color: var(--green);
+    background: rgba(52,211,153,0.08);
+    color: var(--green);
+  }
+
+  .option-btn.wrong {
+    border-color: var(--red);
+    background: rgba(248,113,113,0.08);
+    color: var(--red);
+  }
+
+  .option-btn.reveal-correct {
+    border-color: var(--green);
+    background: rgba(52,211,153,0.05);
+    color: var(--green);
+    opacity: 0.7;
+  }
+
+  .option-letter {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    background: var(--border);
+    padding: 2px 7px;
+    border-radius: 5px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* Multi-select note */
+  .multi-hint {
+    font-size: 0.75rem;
+    color: var(--yellow);
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+
+  /* Feedback box */
+  .feedback-box {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    display: none;
+  }
+
+  .feedback-box.correct {
+    background: rgba(52,211,153,0.08);
+    border: 1px solid rgba(52,211,153,0.3);
+    color: var(--green);
+    display: block;
+  }
+
+  .feedback-box.incorrect {
+    background: rgba(248,113,113,0.08);
+    border: 1px solid rgba(248,113,113,0.3);
+    color: var(--red);
+    display: block;
+  }
+
+  .feedback-box strong { font-weight: 600; }
+
+  /* Multi-select submit */
+  .multi-submit-row {
+    margin-top: 12px;
+  }
+
+  /* Navigation */
+  .nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Results */
+  .results-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px 24px;
+    text-align: center;
+    animation: fadeUp .4s ease;
+  }
+
+  .results-score {
+    font-family: 'Syne', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .results-label {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+  }
+
+  .results-stats {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .stat-pill {
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .stat-correct { background: rgba(52,211,153,0.12); color: var(--green); }
+  .stat-wrong { background: rgba(248,113,113,0.12); color: var(--red); }
+  .stat-time { background: rgba(79,158,255,0.12); color: var(--accent); }
+
+  .results-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* =============================================
+     REVIEWER VIEW
+  ============================================= */
+  .reviewer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .reviewer-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+  }
+
+  .reviewer-filter {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .filter-btn {
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all .18s;
+  }
+
+  .filter-btn:hover { color: var(--text); border-color: var(--accent); }
+  .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .reviewer-search {
+    width: 100%;
+    padding: 10px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    margin-bottom: 18px;
+    outline: none;
+    transition: border-color .2s;
+  }
+
+  .reviewer-search:focus { border-color: var(--accent); }
+  .reviewer-search::placeholder { color: var(--muted); }
+
+  .term-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 10px;
+    transition: border-color .2s;
+  }
+
+  .term-card:hover { border-color: var(--border); }
+
+  .term-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .term-tag {
+    font-size: 0.68rem;
+    font-family: 'DM Mono', monospace;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: rgba(79,158,255,0.1);
+    color: var(--accent);
+  }
+
+  .term-tag.law { background: rgba(167,139,250,0.1); color: var(--accent2); }
+  .term-tag.model { background: rgba(52,211,153,0.1); color: var(--green); }
+  .term-tag.security { background: rgba(248,113,113,0.1); color: var(--red); }
+  .term-tag.concept { background: rgba(251,191,36,0.1); color: var(--yellow); }
+
+  .term-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+
+  .term-def {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* =============================================
+     MISC
+  ============================================= */
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 14px;
+    margin-top: 8px;
+  }
+
+  @media (max-width: 520px) {
+    .quiz-controls { gap: 6px; }
+    .btn { padding: 7px 12px; font-size: 0.8rem; }
+    .results-score { font-size: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ======= NAV ======= -->
+<nav>
+  <span class="nav-brand">☁ CloudQuiz</span>
+  <button class="nav-btn active" onclick="showView('home')">Home</button>
+  <button class="nav-btn" onclick="showView('quiz')">Quiz</button>
+  <button class="nav-btn" onclick="showView('reviewer')">Reviewer</button>
+</nav>
+
+<!-- ======= HOME ======= -->
+<div id="view-home" class="view active">
+  <div class="home-hero">
+    <h1>Cloud Computing<br><span>Certification Quiz</span></h1>
+    <p>Practice questions covering cloud models, security, architecture, and compliance. Pick a quiz to get started.</p>
+  </div>
+  <div class="section-label">Select a Quiz</div>
+  <div class="quiz-cards">
+    <div class="quiz-card" onclick="startQuiz('part1')">
+      <div class="card-icon">📘</div>
+      <h3>Part 1</h3>
+      <p>Cloud service models, governance, security controls, SDLC, and more.</p>
+      <span class="card-count" id="count-part1">— questions</span>
+    </div>
+    <div class="quiz-card" onclick="startQuiz('part2')">
+      <div class="card-icon">📗</div>
+      <h3>Part 2</h3>
+      <p>Data storage, APIs, identity management, disaster recovery, and architecture.</p>
+      <span class="card-count" id="count-part2">— questions</span>
+    </div>
+    <div class="quiz-card" onclick="startQuiz('combined')">
+      <div class="card-icon">📙</div>
+      <h3>Combined</h3>
+      <p>All questions from both parts combined and shuffled for full coverage.</p>
+      <span class="card-count" id="count-combined">— questions</span>
+    </div>
+  </div>
+</div>
+
+<!-- ======= QUIZ ======= -->
+<div id="view-quiz" class="view">
+  <!-- Quiz start screen -->
+  <div id="quiz-setup">
+    <div class="quiz-header">
+      <div class="quiz-title" id="setup-title">Quiz</div>
+      <div class="quiz-controls">
+        <button class="btn btn-secondary" onclick="showView('home')">← Back</button>
+        <button class="btn btn-secondary" id="btn-shuffle" onclick="shuffleCurrentQuiz()">🔀 Shuffle</button>
+        <button class="btn btn-primary" onclick="beginQuiz()">Start Quiz</button>
+      </div>
+    </div>
+    <p style="color:var(--muted);font-size:.9rem;margin-bottom:24px;" id="setup-desc"></p>
+    <div class="question-card" style="opacity:.5;pointer-events:none;">
+      <div class="question-number">Question 1 / ?</div>
+      <div class="question-text">Questions will appear here once you start...</div>
+    </div>
+  </div>
+
+  <!-- Active quiz -->
+  <div id="quiz-active" style="display:none;">
+    <div class="quiz-header">
+      <div class="quiz-title" id="active-quiz-title">Quiz</div>
+      <div class="quiz-controls">
+        <button class="btn btn-secondary" onclick="confirmExit()">✕ Exit</button>
+        <button class="btn btn-secondary" id="btn-timer-toggle" onclick="toggleTimer()">⏱ Start Timer</button>
+      </div>
+    </div>
+
+    <div class="timer-bar" id="timer-bar">
+      <span style="font-size:.8rem;color:var(--muted)">⏱</span>
+      <span class="timer-display" id="timer-display">00:00</span>
+      <span class="progress-label" id="progress-label">0 / 0</span>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+    </div>
+
+    <div id="question-container"></div>
+
+    <div class="nav-row">
+      <button class="btn btn-secondary" id="btn-prev" onclick="prevQuestion()">← Prev</button>
+      <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()">Next →</button>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div id="quiz-results" style="display:none;">
+    <div class="results-card">
+      <div class="results-score" id="results-score">—</div>
+      <div class="results-label" id="results-label">questions correct</div>
+      <div class="results-stats">
+        <span class="stat-pill stat-correct" id="stat-correct">✓ 0 Correct</span>
+        <span class="stat-pill stat-wrong" id="stat-wrong">✗ 0 Wrong</span>
+        <span class="stat-pill stat-time" id="stat-time">⏱ 00:00</span>
+      </div>
+      <div class="results-actions">
+        <button class="btn btn-secondary" onclick="retryQuiz()">↺ Retry Same</button>
+        <button class="btn btn-secondary" onclick="retryShuffled()">🔀 Retry Shuffled</button>
+        <button class="btn btn-primary" onclick="showView('home')">Home</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= REVIEWER ======= -->
+<div id="view-reviewer" class="view">
+  <div class="reviewer-header">
+    <div class="reviewer-title">📚 Reviewer</div>
+    <span style="font-size:.82rem;color:var(--muted);" id="reviewer-count"></span>
+  </div>
+  <input type="text" class="reviewer-search" placeholder="Search terms and definitions…" id="reviewer-search" oninput="filterReviewer()">
+  <div class="reviewer-filter" id="reviewer-filter-btns">
+    <button class="filter-btn active" onclick="setReviewerFilter('all',this)">All</button>
+    <button class="filter-btn" onclick="setReviewerFilter('law',this)">Laws & Regulations</button>
+    <button class="filter-btn" onclick="setReviewerFilter('model',this)">Cloud Models</button>
+    <button class="filter-btn" onclick="setReviewerFilter('security',this)">Security</button>
+    <button class="filter-btn" onclick="setReviewerFilter('concept',this)">Concepts</button>
+  </div>
+  <div id="reviewer-list"></div>
+</div>
+
+<script>
+/* =============================================
+   QUESTION DATA
+============================================= */
+
+const QUESTIONS_PART1 = [
+  {
+    q: "Recently, an EU-based company had a data breach that exposed nearly a million records of its customers' private information. Which law would be in effect for this incident?",
+    options: ["GLBA","HIPAA","FERPA","GDPR"],
+    answer: [3],
+    explanation: "GDPR (General Data Protection Regulation) applies to organizations handling personal data of EU residents. A breach of EU customer data falls squarely under GDPR obligations and notification requirements."
+  },
+  {
+    q: "Which four answer options provide security in transit while a company transfers data between services? (Choose 4.)",
+    options: ["S/MIME","SSL/TLS (HTTPS)","IMAP","POP3","HTTP","Telnet","SSH","VPN"],
+    answer: [0,1,6,7],
+    multi: true,
+    explanation: "S/MIME encrypts email in transit. SSL/TLS (HTTPS) secures web traffic. SSH provides encrypted command-line and file transfer. VPN encrypts entire network tunnels. IMAP, POP3, HTTP, and Telnet transmit data without encryption by default."
+  },
+  {
+    q: "Which architecture does Git use?",
+    options: ["Decentralized architecture","Distributed architecture","Centralized architecture","Hierarchical architecture"],
+    answer: [1],
+    explanation: "Git is a distributed version control system. Every developer has a full copy of the repository, including complete history, allowing work offline and without a central server."
+  },
+  {
+    q: "Within a shared responsibility model, which 'Cloud-Computing-Service-Model' does the customer have the responsibility of securing server operating systems?",
+    options: ["Platform as a Service (PaaS)","Software as a Service (SaaS)","Communications as a Service (CaaS)","Infrastructure as a Service (IaaS)"],
+    answer: [3],
+    explanation: "In IaaS, the cloud provider manages physical hardware and virtualization, but the customer is responsible for the OS, middleware, runtime, and applications—including patching and securing the operating system."
+  },
+  {
+    q: "Which part of the Identity and Access Management (IAM) process is crucial to risk-based decision-making?",
+    options: ["Defining access rights","Registering identities","Deprovisioning identities","Defining access process"],
+    answer: [1],
+    explanation: "Registering identities establishes who is accessing the system, forming the foundation for risk assessment. Without accurate identity registration, risk-based decisions about access cannot be made reliably."
+  },
+  {
+    q: "When is it more appropriate to use a container instead of a virtual machine?",
+    options: ["When running multiple microservices that need to start quickly","When hardware-level virtualization is required","When you need complete OS-level isolation","When each application requires a different kernel version"],
+    answer: [0],
+    explanation: "Containers are lightweight, start in milliseconds, and share the host OS kernel—ideal for microservices needing rapid deployment and scaling. VMs are better when full OS isolation or different kernels are required."
+  },
+  {
+    q: "In which cloud service model are consumers responsible for the software licensing?",
+    options: ["SaaS","DaaS","IaaS","PaaS"],
+    answer: [2],
+    explanation: "In IaaS, the consumer installs and manages their own software on the provided infrastructure, which includes obtaining and maintaining software licenses. The provider only supplies compute, storage, and networking."
+  },
+  {
+    q: "Which statement accurately describes a best practice related to information security controls in a Software Development Lifecycle (SDLC)?",
+    options: ["They should be specified after the coding phase.","They should be implemented after validation.","They should be designed during the product implementation phase.","They should be part of the feasibility phase."],
+    answer: [3],
+    explanation: "Security controls should be considered as early as the feasibility phase. Addressing security at the beginning ('shift-left') is far less costly and more effective than retrofitting controls after development."
+  },
+  {
+    q: "A company in banking integrates with a cloud app hosted by a provider that is FISMA, HIPAA, PCI-DSS, FedRAMP, and SOC1/SOC2 compliant. Can the company use it to meet corporate credit card protection regulations?",
+    options: ["Yes, because the cloud service provider is SOC1/SOC2 compliant.","No, because the cloud service provider is not SOC3 compliant.","Yes, because the cloud service provider is PCI-DSS compliant.","No, because the cloud service provider is not G-Cloud compliant."],
+    answer: [2],
+    explanation: "PCI-DSS (Payment Card Industry Data Security Standard) specifically governs the protection of credit card transactions. Because the provider is PCI-DSS compliant, the banking company can use it while meeting its corporate regulations."
+  },
+  {
+    q: "In a cloud-based environment, scaling up by adding resources such as CPU instances or more RAM is an example of which of the following?",
+    options: ["Cloud bursting","Vertical scaling","Scaling out","Horizontal scaling"],
+    answer: [1],
+    explanation: "Vertical scaling (scale up) means adding more power to existing machines—more CPU, RAM, or storage. Horizontal scaling (scale out) means adding more machines/instances."
+  },
+  {
+    q: "What is the first step in the Software Development Lifecycle (SDLC) process?",
+    options: ["Requirements Gathering","Feasibility Study","Installation/Deployment","Design"],
+    answer: [0],
+    explanation: "Requirements Gathering is the first step, where stakeholders define what the system must do. This information drives all subsequent phases including feasibility, design, and implementation."
+  },
+  {
+    q: "XYZ Company is considering moving to the cloud but is worried about losing control over governance. Which cloud service model would give XYZ Company the least amount of control over governance?",
+    options: ["On-premises environment","IaaS","PaaS","SaaS"],
+    answer: [3],
+    explanation: "SaaS gives customers the least governance control. The provider manages the entire stack (infrastructure, platform, application). Customers can only configure limited settings and usage options."
+  },
+  {
+    q: "REST and SOAP are used with which option below?",
+    options: ["Automated Programmable Intercommunication","Automated Programmable Interface","Application Programming Intercommunication","Application Programming Interface"],
+    answer: [3],
+    explanation: "REST and SOAP are API (Application Programming Interface) architectural styles used to enable communication between software applications over a network."
+  },
+  {
+    q: "A company deploys IaaS, PaaS, and SaaS. Which monitoring function would log data usage for the virtual machines?",
+    options: ["Database monitoring","Website monitoring","Virtual network monitoring","Virtual machine monitoring"],
+    answer: [3],
+    explanation: "Virtual machine monitoring tracks and logs VM-specific metrics including CPU usage, memory consumption, disk I/O, and network activity—directly tied to 'data usage for virtual machines'."
+  },
+  {
+    q: "A customer is considering moving to the cloud but is worried about losing control over governance. Which cloud service model gives the customer the least amount of control over governance?",
+    options: ["IaaS","SaaS","PaaS","On-premises environment"],
+    answer: [1],
+    explanation: "SaaS provides the least governance control. The provider manages the entire technology stack. Customers are limited to application-level configuration and usage, losing visibility into underlying infrastructure and security controls."
+  },
+  {
+    q: "Within the IT Disaster Recovery Plan, which of the following is the restore point a business will recover to in the event of an outage?",
+    options: ["Recovery Strategy (RS)","Recovery point objective (RPO)","Disaster recovery site (DRS)","Recovery time objective (RTO)"],
+    answer: [1],
+    explanation: "RPO (Recovery Point Objective) defines how far back in time you can recover data—the maximum acceptable data loss measured in time. RTO is about how fast you recover, not where you recover to."
+  },
+  {
+    q: "A multinational corporation's European customers cannot access their personal information. What regulation is the company at risk of violating?",
+    options: ["Sarbanes-Oxley Act (SOX)","General Data Protection Regulation (GDPR)","Payment Card Industry Data Security Standard (PCI DSS)","Federal Information Security Management Act (FISMA)"],
+    answer: [1],
+    explanation: "GDPR grants EU citizens the right to access, correct, and delete their personal data. If European customers cannot access their data, the company is violating GDPR's data subject access rights."
+  },
+  {
+    q: "A company needs to implement virtual machine data storage redundancy in the event of an entire region outage. What storage redundancy technology should the company deploy?",
+    options: ["Regional Redundant Storage","Geo-Redundant Storage","Zonal Redundant Storage","Locally Redundant Storage"],
+    answer: [1],
+    explanation: "Geo-Redundant Storage (GRS) replicates data across multiple geographic regions, ensuring availability even if an entire region experiences an outage. LRS and ZRS only protect within a single region."
+  },
+  {
+    q: "Which legal document defines the boundaries of what the cloud provider is and is not responsible for and the levels of support?",
+    options: ["Non-Disclosure Agreement (NDA)","Statement of Work (SOW)","Service Level Agreement (SLA)","Master Service Agreement (MSA)"],
+    answer: [2],
+    explanation: "The SLA defines provider vs. customer responsibilities, uptime guarantees, support tiers, and remedies for non-compliance. NDAs protect confidentiality; SOWs define project deliverables; MSAs set general contractual terms."
+  },
+  {
+    q: "Which of the following is a reason to use microservices architecture?",
+    options: ["You want independent deployment of different parts of the application","You need one large shared database for all services","You want a single deployable unit for the entire application","You require tight coupling between all application components"],
+    answer: [0],
+    explanation: "Microservices allow each service to be developed, deployed, and scaled independently. Shared databases, single deployable units, and tight coupling are characteristics of monolithic architecture."
+  },
+  {
+    q: "Which of the following is a real-world example of edge computing in action?",
+    options: ["A central server processing weekly reports","An email server scanning for spam once a day","A static website hosted from a single data center","A cloud function deployed to a regional edge node for live video analysis"],
+    answer: [3],
+    explanation: "Edge computing processes data near its source to reduce latency. Live video analysis at a regional edge node is a classic example—compute happens close to the video source for real-time insights without sending all data to a central server."
+  },
+  {
+    q: "Which cloud provider offers services like BigQuery and TensorFlow integration for advanced data analytics and machine learning?",
+    options: ["AWS","IBM Cloud","Google Cloud","Microsoft Azure"],
+    answer: [2],
+    explanation: "Google Cloud Platform offers BigQuery (a fully managed data warehouse) and natively integrates with TensorFlow (Google's open-source ML framework). AWS uses Redshift/SageMaker; Azure uses Synapse/ML Studio."
+  },
+  {
+    q: "A cloud service provider must learn to balance which factors?",
+    options: ["The maximum physical IT resources with maximum demand.","The maximum physical IT resources with minimal demand.","The minimum physical IT resources with minimum demand.","The minimum physical IT resources with maximum demand."],
+    answer: [3],
+    explanation: "Cloud providers must optimize infrastructure costs (minimize physical resources) while still satisfying peak customer demand (maximum demand). Over-provisioning wastes money; under-provisioning causes outages."
+  },
+  {
+    q: "Which standard requires the creation of an Information Security Management System (ISMS) within an organization?",
+    options: ["ISO 27001","PCI DSS","SOC 2","SOC 1"],
+    answer: [0],
+    explanation: "ISO/IEC 27001 is the international standard specifically requiring organizations to establish, implement, maintain, and continually improve an ISMS. PCI DSS and SOC reports focus on different compliance objectives."
+  },
+  {
+    q: "Which option is the process that determines a client's identity, usually via a login process?",
+    options: ["Authentication","Single sign-on","Authorization","Federation"],
+    answer: [0],
+    explanation: "Authentication is the process of verifying who someone is (identity verification), typically through credentials. Authorization determines what they can do after their identity is confirmed."
+  },
+  {
+    q: "Which of the following is a key characteristic of Software as a Service (SaaS)?",
+    options: ["Developers must manage operating systems and middleware","Applications are hosted and managed by the service provider","The user is responsible for runtime and application logic","It requires managing virtual machines and security patches"],
+    answer: [1],
+    explanation: "In SaaS, the provider hosts and fully manages the application, platform, and infrastructure. Users simply access the software via a browser or app—no OS, middleware, or VM management required."
+  },
+  {
+    q: "Which issue can increase an attack surface?",
+    options: ["Vulnerability scanning","Mapping of an attack surface","Old or unused code","Penetration scanning"],
+    answer: [2],
+    explanation: "Old or unused code often contains unpatched vulnerabilities or forgotten entry points that attackers can exploit, expanding the attack surface. Scanning and mapping are defensive activities that help identify and reduce exposure."
+  },
+  {
+    q: "What is the concept of migrating virtual machines within host systems?",
+    options: ["Virtual to Physical (V2P)","Physical to Physical (P2P)","Virtual to Virtual (V2V)","Physical to Virtual (P2V)"],
+    answer: [2],
+    explanation: "V2V (Virtual to Virtual) migration moves a VM from one virtual host or hypervisor to another. P2V converts physical to virtual; V2P converts virtual to physical; P2P moves between physical servers."
+  },
+  {
+    q: "Which international privacy standard was developed specifically for cloud providers?",
+    options: ["ISO 28000","ISO 27050","ISO 27018","ISO 27034"],
+    answer: [2],
+    explanation: "ISO/IEC 27018 is specifically designed for cloud service providers and focuses on protecting Personally Identifiable Information (PII) in cloud environments. ISO 28000 is for supply chain security; ISO 27050 is for e-discovery."
+  },
+  {
+    q: "Which three answer options are advantages a stakeholder can realize by utilizing cloud services? (Choose 3.)",
+    options: ["Full responsibility of offerings","Reliability of service offerings","Rapid deployment","Single tenancy","Cost savings"],
+    answer: [1,2,4],
+    multi: true,
+    explanation: "Cloud advantages include Reliability (built-in redundancy), Rapid deployment (quick provisioning), and Cost savings (pay-as-you-go, no upfront hardware). Full responsibility and single tenancy are not typical cloud benefits."
+  },
+  {
+    q: "What is the term for the amount of risk that the leadership and stakeholders of an organization are willing to accept?",
+    options: ["Risk register","Risk management","Risk appetite","Risk threshold"],
+    answer: [2],
+    explanation: "Risk appetite is the amount of risk an organization is willing to accept in pursuit of its objectives. Risk tolerance is the acceptable deviation around objectives; risk threshold is the point where risk becomes unacceptable."
+  },
+  {
+    q: "Which option describes a common problem with virtual environments and the security of their virtual machines?",
+    options: ["Running multiple operating systems (OS) to share a single hardware host.","Sharing resources such as computing, storage, and network.","\"Golden Images\" used to deploy virtual machines are not kept up to date.","Running directly on the hardware using a hypervisor operating system (OS)."],
+    answer: [2],
+    explanation: "Golden Images are VM templates. If they aren't kept patched and updated, every VM created from them inherits the same vulnerabilities—amplifying security risk across the entire virtual environment."
+  },
+  {
+    q: "How does serverless architecture improve scalability?",
+    options: ["It uses a single dedicated server per function","It requires manual configuration of new servers","It limits applications to a fixed number of users","It automatically scales based on demand"],
+    answer: [3],
+    explanation: "Serverless architecture automatically provisions and deprovisions compute resources as functions are triggered. There are no fixed server limits—the cloud provider scales transparently to match any demand level."
+  },
+  {
+    q: "What would be the countermeasure to improve secure access for users to a cloud portal?",
+    options: ["Require frequent password changes.","Use the user's personal information in the passwords.","Mandate multi-factor authentication.","Create passwords with dictionary words."],
+    answer: [2],
+    explanation: "MFA requires multiple verification factors (e.g., password + SMS code), making unauthorized access dramatically harder. Frequent changes, personal info, and dictionary words all weaken password security."
+  },
+  {
+    q: "Which of the following contributes to cost-efficiency in cloud-based development?",
+    options: ["Auto-scaling to adjust resources based on demand","Fixed costs for computing regardless of usage","Monthly licensing of on-premises hardware","Permanent over-provisioning of resources"],
+    answer: [0],
+    explanation: "Auto-scaling ensures resources are provisioned only when needed and scaled back when not, directly reducing costs. Fixed costs and over-provisioning waste money on unused capacity."
+  },
+  {
+    q: "Which two situations describe Continuous Integration (CI)? (Choose 2.)",
+    options: ["Each check-in is verified by an automated build, allowing teams to detect problems early.","It is a software engineering approach in which teams produce software in short cycles.","It is a development practice that requires developers to integrate code into a shared repository several times a day.","Software can be reliably released at any time."],
+    answer: [0,2],
+    multi: true,
+    explanation: "CI involves frequent code commits to a shared repository (several times a day) and automated builds/tests on each commit to detect integration problems early. 'Short cycles' and 'reliable releases' describe Continuous Delivery (CD)."
+  },
+  {
+    q: "Who is responsible for making changes to a SaaS application?",
+    options: ["Changes cannot be made to a SaaS application.","It is a shared responsibility between the customer and the cloud service provider.","The cloud service provider is responsible.","The customer is responsible."],
+    answer: [2],
+    explanation: "In SaaS, the cloud service provider owns and manages the entire application including updates, patches, and new features. Customers can configure settings within the app but cannot make structural changes to the software itself."
+  },
+  {
+    q: "Which two answer options can a company use to minimize its ongoing cloud costs? (Choose 2.)",
+    options: ["Maximize the instances of containers.","Utilize automated events.","Minimize the usage of RBAC.","Inventory resources that have been provisioned.","Utilize Lift and Shift to provision virtual machines."],
+    answer: [1,3],
+    multi: true,
+    explanation: "Automated events scale resources on demand (avoid idle waste). Inventorying provisioned resources identifies unused assets that can be decommissioned. Maximizing containers and over-provisioning with Lift & Shift increases costs."
+  },
+  {
+    q: "What distinguishes containers from virtual machines in terms of system resources?",
+    options: ["VMs share a single OS kernel, while containers use dedicated ones","VMs start faster than containers due to reduced complexity","Containers use more RAM than VMs","Containers share the host OS kernel, making them more efficient"],
+    answer: [3],
+    explanation: "Containers share the host OS kernel rather than running a full OS stack like VMs do. This makes containers significantly lighter, faster to start, and more resource-efficient than virtual machines."
+  },
+  {
+    q: "CBA Company is considering migrating to the cloud. What is the most significant security issue they should be concerned about?",
+    options: ["Multitenancy","Resource pooling","Measured service","Service Level Agreement"],
+    answer: [0],
+    explanation: "Multitenancy means multiple customers share the same cloud infrastructure. While logically isolated, vulnerabilities or misconfigurations could expose one tenant's data to another—the most critical migration security concern."
+  }
+];
+
+const QUESTIONS_PART2 = [
+  {
+    q: "ADEL company is in the process of transitioning all of its data, applications, and services from onsite premises to the cloud. Which term is used for this process?",
+    options: ["Cloud Portability","Cloud Migration","Cloud Storage","Cloud Testing"],
+    answer: [1],
+    explanation: "Cloud Migration refers to the process of moving data, applications, and services from on-premises infrastructure to cloud environments. Portability is about moving between cloud providers; migration is from on-premises to cloud."
+  },
+  {
+    q: "Which option includes all aspects required in Encryption Architecture?",
+    options: ["Data only","Encryption engine and Encryption keys","Data and Encryption engine","Data, Encryption engine, and Encryption keys"],
+    answer: [3],
+    explanation: "Complete encryption architecture requires all three components: the Data being protected, the Encryption Engine that performs the cryptographic operations, and the Encryption Keys that control the process."
+  },
+  {
+    q: "Which of the following scenarios would most benefit from edge computing?",
+    options: ["A backup server running once a month.","Batch processing of archived data.","A cloud-hosted website with low user traffic.","A smart factory needing real-time sensor analysis."],
+    answer: [3],
+    explanation: "Edge computing processes data near its source to minimize latency. A smart factory's real-time sensor analysis requires immediate processing at the factory floor—sending all data to a central cloud would introduce unacceptable delays."
+  },
+  {
+    q: "What should a data retention policy define?",
+    options: ["Data security, archival procedures, backup procedures, and retrieval procedures.","Retention period, data formats, destruction procedures, and data security.","Retention period, data formats, encryption keys, and data security.","Data security, retrieval procedures, retention period, and data formats."],
+    answer: [3],
+    explanation: "A data retention policy should define data security (how data is protected), retrieval procedures (how to access retained data), retention period (how long data is kept), and data formats (what formats are used for storage)."
+  },
+  {
+    q: "How does the cloud help reduce time-to-market for application development?",
+    options: ["By providing ready-to-use infrastructure and services.","By limiting developer tools to one platform.","By forcing long procurement processes.","By requiring manual server setup before development begins."],
+    answer: [0],
+    explanation: "Cloud platforms offer pre-configured infrastructure, managed databases, CI/CD pipelines, and APIs that developers can use immediately—eliminating hardware procurement delays and reducing time-to-market significantly."
+  },
+  {
+    q: "A company has three cloud service administrators implementing an additional verification process during logons. What is the company implementing?",
+    options: ["SSO","MFA","FIDO","RBAC"],
+    answer: [1],
+    explanation: "MFA (Multi-Factor Authentication) requires two or more verification factors during login, adding security beyond just a password. SSO reduces login friction; RBAC controls access rights; FIDO is a hardware authentication standard."
+  },
+  {
+    q: "In which phases of the Software Development Lifecycle (SDLC) do misuse cases and vulnerability mapping occur?",
+    options: ["Testing","Maintenance","Design","Requirements analysis"],
+    answer: [2],
+    explanation: "Misuse cases (how a system might be abused) and vulnerability mapping (identifying potential security weaknesses) are part of the Design phase, where security architecture and threat modeling are established."
+  },
+  {
+    q: "A cloud service model supports all users' organizations, offers subscription services, application development and testing, and file-sharing and email. Which type is it?",
+    options: ["Private cloud","Hybrid cloud","Community cloud","Public cloud"],
+    answer: [3],
+    explanation: "Public cloud provides services to the general public through subscription models, supports diverse workloads (dev/test, file sharing, email), and is accessible to all organizations. Private/community clouds have restricted access."
+  },
+  {
+    q: "Which architectural need would most justify adopting a microservices approach?",
+    options: ["The app relies on a shared memory space across modules.","The application is small and used by one department.","The system must allow teams to develop and deploy independently.","The system needs to be deployed as a single unit."],
+    answer: [2],
+    explanation: "Microservices are justified when teams need to develop and deploy services independently at scale. Shared memory spaces and single deployment units describe monolithic architecture; small single-department apps don't need microservices complexity."
+  },
+  {
+    q: "Which term defines how easy it is to move and reuse application components regardless of the provider, platform, OS, infrastructure, location, storage, data format, or APIs?",
+    options: ["Interoperability","Availability","Portability","Versioning"],
+    answer: [2],
+    explanation: "Portability is the ability to move applications and their components across different environments (providers, OSes, infrastructure) without being locked into a specific vendor or platform."
+  },
+  {
+    q: "Which four answer options are types of cloud deployment models? (Choose 4.)",
+    options: ["Public Cloud","PaaS","Community Cloud","DaaS","IaaS","SaaS","Hybrid Cloud","Private Cloud"],
+    answer: [0,2,6,7],
+    multi: true,
+    explanation: "The four cloud deployment models are: Public Cloud, Community Cloud, Hybrid Cloud, and Private Cloud. PaaS, SaaS, IaaS, and DaaS are cloud service models (how the service is delivered), not deployment models."
+  },
+  {
+    q: "Which process determines a client's identity authentication data shared across multiple systems?",
+    options: ["Authorization","Federation","Authentication","Single sign-on"],
+    answer: [3],
+    explanation: "Single Sign-On (SSO) allows authentication data to be shared across multiple systems so users authenticate once and gain access to many applications. Federation enables the underlying trust relationships that make SSO possible."
+  },
+  {
+    q: "Which type of cloud computing service provides tools to develop and deploy applications quickly without the need to manage the underlying infrastructure?",
+    options: ["PaaS","RaaS","SaaS","IaaS"],
+    answer: [0],
+    explanation: "PaaS (Platform as a Service) provides development tools, frameworks, databases, and deployment platforms. Developers focus on code while the provider manages OS, runtime, middleware, and infrastructure."
+  },
+  {
+    q: "What is the term for recording historical events on a system?",
+    options: ["Authorization","Confidentiality","Authentication","Accountability"],
+    answer: [3],
+    explanation: "Accountability involves recording historical events through logging and auditing, creating a trail that traces actions back to specific users or systems. Authentication verifies identity; authorization grants access."
+  },
+  {
+    q: "Which of the following best describes cloud infrastructure?",
+    options: ["Software packages installed on a local hard drive.","A collection of on-premise services for one specific user.","A combination of compute, storage, and networking resources provided over the internet.","A desktop computer running applications locally."],
+    answer: [2],
+    explanation: "Cloud infrastructure is the foundation of cloud computing: virtualized compute, scalable storage, and networking delivered as services over the internet—accessible on demand from anywhere."
+  },
+  {
+    q: "What is the process of avoiding or minimizing false-positive events when implementing an IDS?",
+    options: ["Debugging","Tuning","Sanitization","Hardening"],
+    answer: [1],
+    explanation: "Tuning adjusts IDS rules, thresholds, and sensitivity to reduce false positives (legitimate traffic flagged as malicious) while maintaining detection of real threats. Hardening reduces vulnerabilities; sanitization filters data inputs."
+  },
+  {
+    q: "Which of the following is NOT a typical characteristic of off-the-shelf cloud applications?",
+    options: ["Subscription-based access.","Tailored to specific internal processes by default.","Minimal setup time.","Pre-configured functionality."],
+    answer: [1],
+    explanation: "Off-the-shelf cloud applications are designed for broad use cases, not tailored to specific internal processes by default. They offer subscription pricing, minimal setup, and pre-configured features for general audiences."
+  },
+  {
+    q: "Which option shows the correct sequence of phases of the user account lifecycle?",
+    options: ["Deprovisioning, Provisioning, and Maintenance","Provisioning, Maintenance, and Deprovisioning","Maintenance, Provisioning, and Deprovisioning","Provisioning, Deprovisioning, and Maintenance"],
+    answer: [1],
+    explanation: "The user account lifecycle follows: Provisioning (create and assign access) → Maintenance (manage during active use: password resets, role changes) → Deprovisioning (disable or remove when no longer needed)."
+  },
+  {
+    q: "Which two statements are TRUE about APIs and web services? (Choose 2.)",
+    options: ["Not all web services are accessible over the Internet, while APIs must always be accessed through a network.","Not all APIs are accessible over the Internet, while web services must always be accessed through a network.","All web services are APIs, but not all APIs are web services.","All APIs are web services, but not all web services are APIs."],
+    answer: [1,2],
+    multi: true,
+    explanation: "APIs can be local (no network needed) or remote; web services always require network access. All web services qualify as APIs, but not all APIs qualify as web services (some are local library interfaces)."
+  },
+  {
+    q: "What are the three types of cloud data storage? (Choose 3.)",
+    options: ["Ephemeral Storage","File storage","Object storage","Volume storage","Block storage"],
+    answer: [1,2,4],
+    multi: true,
+    explanation: "The three fundamental cloud storage types are: File storage (hierarchical, shared access), Object storage (unstructured data with metadata, massively scalable), and Block storage (fixed-size blocks for databases and VMs)."
+  },
+  {
+    q: "Which two answer options make cloud data center audits less complete than on-premises audits? (Choose 2.)",
+    options: ["Recommended cloud standards have not yet been published.","Security controls in the cloud are difficult to audit.","Physical access to cloud vendors' data centers can be difficult.","It's difficult to audit data in cloud services.","Exclude Right to Audit Clause in SLA."],
+    answer: [2,4],
+    multi: true,
+    explanation: "Physical access to cloud data centers is restricted (auditors can't inspect hardware directly), and if the Right to Audit Clause is excluded from the SLA, customers lose contractual ability to verify controls—both limit audit completeness."
+  },
+  {
+    q: "What is the term used to describe when data privacy is violated?",
+    options: ["Data restriction","Data drift","Data sharing","Data breach"],
+    answer: [3],
+    explanation: "A data breach occurs when sensitive or private data is accessed, disclosed, or stolen without authorization—a direct violation of data privacy. Data drift is a machine learning term; data restriction limits access intentionally."
+  },
+  {
+    q: "In which cloud computing model are Runtime, Middleware, and OS managed by the client while the CSP manages other responsibilities?",
+    options: ["On-premises","Software as a Service (SaaS)","Infrastructure as a Service (IaaS)","Platform as a Service (PaaS)"],
+    answer: [2],
+    explanation: "In IaaS, the provider manages physical infrastructure and virtualization. The customer manages everything above: OS, middleware, runtime, and applications. In PaaS, the provider handles OS/middleware/runtime for the customer."
+  },
+  {
+    q: "Which two risks exist for users of cloud environments but not for on-premises solutions? (Choose 2.)",
+    options: ["Loss of governance","Loss of power","Carelessness","Accidental breach","Resource exhaustion"],
+    answer: [0,4],
+    multi: true,
+    explanation: "Loss of governance is cloud-specific because customers hand control to providers. Resource exhaustion is cloud-specific due to shared infrastructure and quota limits. Power loss, carelessness, and accidental breaches can occur in both environments."
+  },
+  {
+    q: "Which answer option is a widely used application programming interface?",
+    options: ["RDP","REST","HTTP","SOAP","DLL"],
+    answer: [1],
+    explanation: "REST (Representational State Transfer) is the dominant API architecture style today—lightweight, stateless, and used across web services. SOAP is also an API protocol but heavier and less commonly used; HTTP is a transport protocol, not an API."
+  },
+  {
+    q: "Which concept involves the ability to detect problems and automatically switch to redundant systems to maintain business continuity?",
+    options: ["Orchestration","High availability","Elasticity","Fault tolerance","Resiliency"],
+    answer: [3],
+    explanation: "Fault tolerance is the ability to detect failures and automatically switch to redundant components, keeping the system operational. High availability minimizes downtime but is a broader goal; fault tolerance is the specific mechanism."
+  },
+  {
+    q: "Which type of system can be used to aggregate log and threat information?",
+    options: ["Firewall","IDS","Anti-malware","SIEM"],
+    answer: [3],
+    explanation: "SIEM (Security Information and Event Management) collects and aggregates logs and threat data from multiple sources (firewalls, IDS, servers) to provide centralized visibility, correlation, and alerting."
+  },
+  {
+    q: "Which three answer options are disadvantages for users of a private cloud? (Choose 3.)",
+    options: ["Enhanced reliability and greater control over the server.","Higher security and privacy as resources are not shared with others.","High costs for investing in a private cloud infrastructure.","Higher operating expenses as the company is responsible for the maintenance.","More possibilities for customization of the cloud environment.","Increased difficulty in accessing data from remote locations."],
+    answer: [2,3,5],
+    multi: true,
+    explanation: "Private cloud disadvantages: High infrastructure investment costs, Higher ongoing maintenance/operating expenses, and Increased difficulty with remote access (restricted internal networks). Reliability, security, and customization are advantages."
+  },
+  {
+    q: "Sally is the CSO for a software company preparing to migrate to the cloud. Which security issue should Sally be most concerned about?",
+    options: ["Measured service","Reliability","Scalability","Multitenancy"],
+    answer: [3],
+    explanation: "Multitenancy is the primary security concern: multiple customers sharing the same infrastructure means improper isolation or misconfigurations could expose one tenant's data to another. The other options are operational characteristics, not security risks."
+  },
+  {
+    q: "What is the primary purpose of the Business Continuity Plan (BCP)?",
+    options: ["To maintain business services/production during a disruption of normal operations.","The Business Continuity Plan (BCP) is the same as a Disaster Recovery Plan (DRP).","To quickly restore backups from off-site.","To protect items owned by the business, like servers."],
+    answer: [0],
+    explanation: "A BCP ensures critical business functions continue during and after disruptions. It's broader than a DRP (which focuses on IT recovery). BCPs cover people, processes, and communications, not just systems."
+  },
+  {
+    q: "How does serverless architecture reduce infrastructure management overhead?",
+    options: ["By offloading infrastructure responsibilities to the cloud provider.","By installing physical servers on site.","By having developers maintain operating systems.","By requiring manual provisioning of resources."],
+    answer: [0],
+    explanation: "In serverless architecture, the cloud provider automatically handles server provisioning, OS maintenance, patching, and scaling. Developers only write and deploy function code, eliminating all infrastructure management overhead."
+  },
+  {
+    q: "Which option is a security consideration for PaaS?",
+    options: ["System isolation","VM attacks","OS patching","Firmware upgrade"],
+    answer: [0],
+    explanation: "In PaaS, multiple tenants share the same platform. System isolation between tenants is the critical security concern—preventing one customer's applications or data from interfering with or accessing another's. OS patching and firmware are handled by the provider."
+  },
+  {
+    q: "Which two situations describe Continuous Delivery (CD)? (Choose 2.)",
+    options: ["Software can be reliably released at any time.","It is a development practice that requires developers to integrate code into a shared repository several times a day.","Each check-in is verified by an automated build, allowing teams to detect problems early.","It is a software engineering approach in which teams produce software in short cycles."],
+    answer: [0,3],
+    multi: true,
+    explanation: "Continuous Delivery (CD) means software is always in a deployable state (reliable release at any time) and teams produce in short, iterative cycles. Frequent commits and automated builds describe Continuous Integration (CI)."
+  },
+  {
+    q: "A company implements a cloud load balancer with scaling capabilities to handle expected traffic spikes. What form of scaling is the company using?",
+    options: ["Scale in","Scale up","Scale out","Scale down"],
+    answer: [2],
+    explanation: "Scale out (horizontal scaling) adds more instances to distribute load. A load balancer routing to multiple servers is classic scale-out. Scale up adds more power to existing machines; scale in/down reduce resources."
+  },
+  {
+    q: "To help manage operational costs after an over-budget month due to usage spikes, which automation policy should the company utilize?",
+    options: ["Cool down policy","Audit alert policy","Scale down policy","Scale in policy"],
+    answer: [3],
+    explanation: "A Scale in policy automatically terminates excess instances when demand drops, preventing unnecessary ongoing costs from idle resources. Scale down reduces resource sizes; cool down controls scaling frequency; audit alerts are for monitoring."
+  },
+  {
+    q: "In the CIA triad, what is the central concept of availability?",
+    options: ["Record a log of events and activities related to transactions.","Ensure information is available to authorized users.","Track and review user, system, and app activities.","Prevent unauthorized modification and alteration."],
+    answer: [1],
+    explanation: "Availability ensures data and systems are accessible to authorized users when needed. Confidentiality prevents unauthorized access; Integrity prevents unauthorized modification; logging is part of Accountability (AAA)."
+  },
+  {
+    q: "Which technology reduces the number of passwords that a user must remember?",
+    options: ["Federation","PKI","LDAP","Active Directory"],
+    answer: [0],
+    explanation: "Federation establishes trust relationships between systems enabling SSO—one set of credentials works across multiple federated systems, reducing the number of passwords users must manage."
+  },
+  {
+    q: "What is the definition of scalability?",
+    options: ["The ability to operate without interruption.","The ability to operate during failure.","The ability to increase/decrease to meet demand.","The ability to quickly provision resources while processes are running."],
+    answer: [2],
+    explanation: "Scalability is the ability to increase or decrease resources to meet changing demand. Availability means operating without interruption; fault tolerance means operating during failure; elasticity is about rapid dynamic provisioning."
+  },
+  {
+    q: "What virtualization-provisioning tool automates the installation of virtual machines from a specified configuration file?",
+    options: ["LXC","OpenVZ","Docker","Vagrant"],
+    answer: [3],
+    explanation: "Vagrant automates VM creation and configuration using a Vagrantfile—a declarative configuration file. It's widely used to create reproducible development environments. Docker handles containers; LXC and OpenVZ are container runtimes."
+  },
+  {
+    q: "Which cloud concept is related to consumers being responsible for managing data protection, applications, and security controls?",
+    options: ["DaaS","SaaS","IaaS","PaaS"],
+    answer: [2],
+    explanation: "In IaaS, the consumer manages everything above the physical layer: OS, middleware, runtime, applications, and data—including their security. PaaS offloads OS and runtime management to the provider."
+  },
+  {
+    q: "What is the industry term for a set of policies and procedures used if a critical resource becomes unavailable?",
+    options: ["Failover","Service Level Agreement","Mean Time To Repair","Disaster Recovery"],
+    answer: [3],
+    explanation: "Disaster Recovery (DR) is the comprehensive set of policies and procedures for restoring critical resources after an outage. Failover is an automated mechanism within DR; SLA is a contract; MTTR is a performance metric."
+  },
+  {
+    q: "In which cloud computing model do multiple organizations cooperate to share a cloud environment for their own usage?",
+    options: ["Hybrid Cloud","Community Cloud","Public Cloud","Private Cloud"],
+    answer: [1],
+    explanation: "Community Cloud is shared by multiple organizations with common interests (industry, compliance requirements, or mission). Public cloud is open to everyone; private cloud serves one organization; hybrid combines models."
+  },
+  {
+    q: "Which three products implement container technology? (Choose 3.)",
+    options: ["Docker","LXC","VirtualBox","Vagrant","OpenVZ"],
+    answer: [0,1,4],
+    multi: true,
+    explanation: "Docker, LXC (Linux Containers), and OpenVZ are container technologies. VirtualBox is a hypervisor for full virtual machines, not containers. Vagrant is a VM provisioning tool that can use VirtualBox as a backend."
+  },
+  {
+    q: "A hacker extracts names, birth dates, emails, bank accounts, and SSNs from an IoT manufacturer's cloud portal. Which types of data were compromised?",
+    options: ["Personal health information","Personally identifiable information","Protected health information","Intellectual property information"],
+    answer: [1],
+    explanation: "PII (Personally Identifiable Information) includes names, birth dates, emails, bank account numbers, and Social Security Numbers—any data that can uniquely identify an individual. PHI is health-specific; this breach contains no medical data."
+  },
+  {
+    q: "What is the term for the process of determining the identity of a user?",
+    options: ["Authorization","Accounting","Confidentiality","Authentication"],
+    answer: [3],
+    explanation: "Authentication is the process of determining and verifying who a user is—confirming their identity through credentials. Authorization determines what they can do; accounting tracks what they did."
+  },
+  {
+    q: "What are two key benefits of the public cloud? (Choose 2.)",
+    options: ["It may be owned, managed, and operated by a business, academic, or government organization.","It is composed of two or more distinct cloud infrastructures.","It exists on the premises of the cloud service provider.","It is designed for use by a specific community.","It mixes elements of cloud models."],
+    answer: [0,2],
+    multi: true,
+    explanation: "Public cloud can be owned and operated by various provider types (business, academic, government), and the infrastructure exists on the provider's premises—not the customer's. 'Two or more infrastructures' describes multi-cloud; 'specific community' describes community cloud."
+  },
+  {
+    q: "What is the best option for data disposal in cloud environments?",
+    options: ["Crypto-shredding","Overwriting","Encryption","Degaussing","Physical destruction"],
+    answer: [0],
+    explanation: "Crypto-shredding is the cloud best practice: encrypt the data, then destroy the encryption keys. Without keys, data becomes permanently unreadable. Physical destruction and degaussing aren't feasible because customers don't control cloud hardware."
+  }
+];
+
+/* =============================================
+   REVIEWER DATA (terms & definitions)
+============================================= */
+const REVIEWER_TERMS = [
+  { name: "GDPR", tag: "law", def: "General Data Protection Regulation. EU law governing personal data collection, storage, and processing. Grants EU residents rights to access, correct, and delete their data." },
+  { name: "HIPAA", tag: "law", def: "Health Insurance Portability and Accountability Act. US law protecting medical records and health information." },
+  { name: "GLBA", tag: "law", def: "Gramm-Leach-Bliley Act. US law requiring financial institutions to protect consumer financial information." },
+  { name: "PCI-DSS", tag: "law", def: "Payment Card Industry Data Security Standard. Requirements for securing credit card transaction data." },
+  { name: "FISMA", tag: "law", def: "Federal Information Security Management Act. US law requiring federal agencies to protect information systems." },
+  { name: "SOX", tag: "law", def: "Sarbanes-Oxley Act. US law requiring accurate financial reporting and internal controls." },
+  { name: "ISO 27001", tag: "security", def: "International standard requiring organizations to establish, implement, and maintain an Information Security Management System (ISMS)." },
+  { name: "ISO 27018", tag: "law", def: "International privacy standard developed specifically for cloud service providers—focuses on protecting PII in cloud environments." },
+  { name: "IaaS", tag: "model", def: "Infrastructure as a Service. Provider manages physical hardware and virtualization. Customer manages OS, middleware, runtime, and applications." },
+  { name: "PaaS", tag: "model", def: "Platform as a Service. Provider manages infrastructure, OS, and runtime. Customer manages applications and data only." },
+  { name: "SaaS", tag: "model", def: "Software as a Service. Provider manages everything. Customer only uses the application through a browser or app." },
+  { name: "Public Cloud", tag: "model", def: "Cloud infrastructure operated by a provider and made available to the general public. Subscription-based, multi-tenant." },
+  { name: "Private Cloud", tag: "model", def: "Cloud dedicated to a single organization. More expensive, tighter security, better privacy, managed internally or by provider." },
+  { name: "Community Cloud", tag: "model", def: "Cloud shared by multiple organizations with common interests (e.g., same industry, compliance needs)." },
+  { name: "Hybrid Cloud", tag: "model", def: "Combination of two or more cloud deployment models (public + private) working together." },
+  { name: "Authentication", tag: "security", def: "The process of verifying a user's identity, typically through credentials (username/password, biometrics, MFA)." },
+  { name: "Authorization", tag: "security", def: "The process of determining what resources or actions an authenticated user is allowed to access." },
+  { name: "Accountability", tag: "security", def: "Recording historical events through logging and auditing to trace actions back to specific users or systems." },
+  { name: "Federation", tag: "security", def: "Links identity across multiple organizations/domains enabling SSO. Reduces the number of passwords users must remember." },
+  { name: "SSO (Single Sign-On)", tag: "security", def: "Authentication mechanism allowing one login to access multiple systems. Relies on federation for cross-domain trust." },
+  { name: "MFA", tag: "security", def: "Multi-Factor Authentication. Requires two or more verification factors (something you know + have + are) during login." },
+  { name: "RBAC", tag: "security", def: "Role-Based Access Control. Access permissions are assigned to roles (job functions), and users are assigned to roles." },
+  { name: "SIEM", tag: "security", def: "Security Information and Event Management. Aggregates and correlates logs and threat data from multiple sources for centralized security visibility." },
+  { name: "IDS", tag: "security", def: "Intrusion Detection System. Monitors network traffic for suspicious activity. Requires tuning to minimize false positives." },
+  { name: "RPO", tag: "concept", def: "Recovery Point Objective. The maximum acceptable amount of data loss measured in time—the point in time you recover data to." },
+  { name: "RTO", tag: "concept", def: "Recovery Time Objective. The maximum acceptable time to restore systems after a disruption." },
+  { name: "BCP", tag: "concept", def: "Business Continuity Plan. Ensures critical business functions continue during and after a disruption." },
+  { name: "Disaster Recovery (DR)", tag: "concept", def: "Set of policies and procedures to restore IT systems and critical resources after an outage." },
+  { name: "SLA", tag: "concept", def: "Service Level Agreement. Legal document defining provider responsibilities, uptime guarantees, and support levels." },
+  { name: "CIA Triad", tag: "security", def: "Confidentiality (prevent unauthorized access), Integrity (prevent unauthorized modification), Availability (ensure authorized access when needed)." },
+  { name: "Multitenancy", tag: "security", def: "Multiple customers share the same cloud infrastructure. Primary security concern when migrating to cloud due to isolation risks." },
+  { name: "Attack Surface", tag: "security", def: "The sum of all potential entry points an attacker could exploit. Increased by old/unused code; reduced by patching and hardening." },
+  { name: "Golden Images", tag: "security", def: "VM templates used for rapid deployment. Security risk when not kept patched—all VMs created from them inherit vulnerabilities." },
+  { name: "Vertical Scaling (Scale Up)", tag: "concept", def: "Adding more resources (CPU, RAM) to an existing machine to handle greater load." },
+  { name: "Horizontal Scaling (Scale Out)", tag: "concept", def: "Adding more instances/machines to distribute workload—classic cloud scaling approach with load balancers." },
+  { name: "Scale In", tag: "concept", def: "Removing excess instances when demand drops to reduce costs. Automation policy for cost management." },
+  { name: "Scale Down", tag: "concept", def: "Reducing the resource allocation of existing instances when demand decreases." },
+  { name: "Scalability", tag: "concept", def: "The ability to increase or decrease resources to meet changing demand efficiently." },
+  { name: "Elasticity", tag: "concept", def: "The ability to rapidly provision and release resources dynamically as workloads change." },
+  { name: "Fault Tolerance", tag: "concept", def: "The ability to detect problems and automatically switch to redundant systems to maintain business continuity." },
+  { name: "High Availability", tag: "concept", def: "Designing systems to minimize downtime and ensure continuous operation, often through redundancy." },
+  { name: "Edge Computing", tag: "concept", def: "Processing data near its source (at the 'edge') to reduce latency. Ideal for real-time applications like IoT and live video analysis." },
+  { name: "Serverless Architecture", tag: "concept", def: "Cloud model where the provider manages all infrastructure. Functions run on demand; auto-scales; no server management required." },
+  { name: "Microservices", tag: "concept", def: "Architecture pattern breaking applications into small independent services that can be developed and deployed separately." },
+  { name: "Containers", tag: "concept", def: "Lightweight virtualization units sharing the host OS kernel. Faster and more efficient than VMs. Tools: Docker, LXC, OpenVZ." },
+  { name: "Virtual Machines (VMs)", tag: "concept", def: "Full OS virtualization running on a hypervisor. Each VM has its own OS kernel. More isolated but heavier than containers." },
+  { name: "V2V Migration", tag: "concept", def: "Virtual to Virtual migration—moving a VM from one host/hypervisor to another." },
+  { name: "Geo-Redundant Storage (GRS)", tag: "concept", def: "Replicates data across multiple geographic regions. Protects against full regional outages." },
+  { name: "CI (Continuous Integration)", tag: "concept", def: "Development practice where code is frequently committed to a shared repo; automated builds verify each commit to catch issues early." },
+  { name: "CD (Continuous Delivery)", tag: "concept", def: "Ensures software is always in a deployable state; teams produce software in short cycles for reliable releases at any time." },
+  { name: "SDLC", tag: "concept", def: "Software Development Lifecycle. Phases: Requirements Gathering → Feasibility → Design → Implementation → Testing → Deployment → Maintenance." },
+  { name: "REST API", tag: "concept", def: "Representational State Transfer. The dominant API architecture style—lightweight, stateless, uses HTTP. Most widely used for web services." },
+  { name: "Cloud Migration", tag: "concept", def: "The process of moving data, applications, and services from on-premises infrastructure to cloud environments." },
+  { name: "Crypto-shredding", tag: "security", def: "Best practice for cloud data disposal: encrypt data, then destroy the encryption keys, rendering data permanently unreadable." },
+  { name: "PII", tag: "security", def: "Personally Identifiable Information. Data that can uniquely identify an individual: names, SSNs, email addresses, bank account numbers, etc." },
+  { name: "Vagrant", tag: "concept", def: "Tool that automates VM creation from a Vagrantfile configuration. Used for reproducible development environments." },
+  { name: "Risk Appetite", tag: "concept", def: "The amount of risk that leadership and stakeholders are willing to accept in pursuit of organizational objectives." },
+  { name: "Portability", tag: "concept", def: "The ease with which application components can be moved and reused regardless of provider, platform, OS, or data format." },
+  { name: "Interoperability", tag: "concept", def: "The ability of systems and services to work together and exchange information seamlessly across different environments." },
+  { name: "ISMS", tag: "security", def: "Information Security Management System. Required by ISO 27001. A framework of policies and procedures for managing information security risks." },
+  { name: "Tuning (IDS)", tag: "security", def: "Adjusting IDS rules and thresholds to minimize false positives (legitimate traffic flagged as threats) while detecting real attacks." },
+  { name: "Block Storage", tag: "concept", def: "Cloud storage type storing data in fixed-size blocks. Used for databases and VM disks requiring high performance." },
+  { name: "Object Storage", tag: "concept", def: "Cloud storage for unstructured data (images, videos, backups) stored as objects with metadata. Massively scalable." },
+  { name: "File Storage", tag: "concept", def: "Cloud storage using hierarchical folder/file structure. Ideal for shared access and collaboration." }
+];
+
+/* =============================================
+   APP STATE
+============================================= */
+let currentQuizKey = '';
+let currentQuestions = [];
+let currentIndex = 0;
+let userAnswers = {};      // { qIndex: [selected indices] }
+let submitted = {};        // { qIndex: true }
+let timerInterval = null;
+let timerRunning = false;
+let timerSeconds = 0;
+let quizActive = false;
+let reviewerFilterTag = 'all';
+
+/* =============================================
+   NAVIGATION
+============================================= */
+function showView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  // Highlight nav button
+  const navBtns = document.querySelectorAll('.nav-btn');
+  if (id === 'home') navBtns[0].classList.add('active');
+  else if (id === 'quiz') navBtns[1].classList.add('active');
+  else if (id === 'reviewer') { navBtns[2].classList.add('active'); renderReviewer(); }
+
+  if (id !== 'quiz') { stopTimer(); }
+}
+
+/* =============================================
+   QUIZ SETUP
+============================================= */
+function getQuestionsForKey(key) {
+  if (key === 'part1') return [...QUESTIONS_PART1];
+  if (key === 'part2') return [...QUESTIONS_PART2];
+  return [...QUESTIONS_PART1, ...QUESTIONS_PART2];
+}
+
+function startQuiz(key) {
+  currentQuizKey = key;
+  currentQuestions = getQuestionsForKey(key);
+  currentIndex = 0;
+  userAnswers = {};
+  submitted = {};
+  stopTimer(); timerSeconds = 0; updateTimerDisplay();
+
+  const titles = { part1: 'Part 1 Quiz', part2: 'Part 2 Quiz', combined: 'Combined Quiz' };
+  const descs = {
+    part1: `${QUESTIONS_PART1.length} questions covering cloud service models, governance, security controls, SDLC, and more.`,
+    part2: `${QUESTIONS_PART2.length} questions covering data storage, APIs, identity management, disaster recovery, and architecture.`,
+    combined: `${QUESTIONS_PART1.length + QUESTIONS_PART2.length} combined questions from both parts—your full exam practice.`
+  };
+
+  document.getElementById('setup-title').textContent = titles[key];
+  document.getElementById('setup-desc').textContent = descs[key];
+
+  // Show setup, hide active/results
+  document.getElementById('quiz-setup').style.display = '';
+  document.getElementById('quiz-active').style.display = 'none';
+  document.getElementById('quiz-results').style.display = 'none';
+
+  showView('quiz');
+}
+
+function shuffleCurrentQuiz() {
+  currentQuestions = getQuestionsForKey(currentQuizKey);
+  shuffle(currentQuestions);
+  userAnswers = {};
+  submitted = {};
+  currentIndex = 0;
+  document.getElementById('setup-desc').textContent = '✓ Questions shuffled! Click Start Quiz.';
+}
+
+function beginQuiz() {
+  quizActive = true;
+  userAnswers = {};
+  submitted = {};
+  currentIndex = 0;
+  timerSeconds = 0;
+  updateTimerDisplay();
+  timerRunning = false;
+  document.getElementById('btn-timer-toggle').textContent = '⏱ Start Timer';
+  document.getElementById('timer-bar').classList.remove('timer-running');
+
+  const titles = { part1: 'Part 1 Quiz', part2: 'Part 2 Quiz', combined: 'Combined Quiz' };
+  document.getElementById('active-quiz-title').textContent = titles[currentQuizKey];
+
+  document.getElementById('quiz-setup').style.display = 'none';
+  document.getElementById('quiz-active').style.display = '';
+  document.getElementById('quiz-results').style.display = 'none';
+
+  renderQuestion();
+}
+
+/* =============================================
+   TIMER
+============================================= */
+function toggleTimer() {
+  if (!timerRunning) {
+    startTimer();
+    document.getElementById('btn-timer-toggle').textContent = '⏹ Stop Timer';
+    document.getElementById('timer-bar').classList.add('timer-running');
+  } else {
+    stopTimer();
+    document.getElementById('btn-timer-toggle').textContent = '⏱ Start Timer';
+    document.getElementById('timer-bar').classList.remove('timer-running');
+  }
+}
+
+function startTimer() {
+  timerRunning = true;
+  timerInterval = setInterval(() => {
+    timerSeconds++;
+    updateTimerDisplay();
+  }, 1000);
+}
+
+function stopTimer() {
+  timerRunning = false;
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+}
+
+function updateTimerDisplay() {
+  const m = String(Math.floor(timerSeconds / 60)).padStart(2,'0');
+  const s = String(timerSeconds % 60).padStart(2,'0');
+  const el = document.getElementById('timer-display');
+  if (el) el.textContent = `${m}:${s}`;
+}
+
+function formatTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2,'0');
+  const s = String(sec % 60).padStart(2,'0');
+  return `${m}:${s}`;
+}
+
+/* =============================================
+   RENDER QUESTION
+============================================= */
+function renderQuestion() {
+  const total = currentQuestions.length;
+  const q = currentQuestions[currentIndex];
+  const isMulti = !!q.multi;
+  const alreadySubmitted = submitted[currentIndex];
+  const selected = userAnswers[currentIndex] || [];
+
+  // Progress
+  const answered = Object.keys(submitted).length;
+  document.getElementById('progress-label').textContent = `${currentIndex + 1} / ${total}`;
+  document.getElementById('progress-fill').style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+  // Prev/Next
+  document.getElementById('btn-prev').disabled = currentIndex === 0;
+  document.getElementById('btn-next').textContent = currentIndex === total - 1 ? 'Finish ✓' : 'Next →';
+
+  const letters = 'ABCDEFGHIJ';
+
+  let html = `
+    <div class="question-card">
+      <div class="question-number">Question ${currentIndex + 1} of ${total}</div>
+      <div class="question-text">${escHtml(q.q)}</div>
+      ${isMulti ? `<div class="multi-hint">★ Multiple correct answers — select all that apply</div>` : ''}
+      <div class="options-list" id="options-list">
+  `;
+
+  q.options.forEach((opt, i) => {
+    let cls = 'option-btn';
+    let disAttr = '';
+    if (alreadySubmitted) {
+      disAttr = 'disabled';
+      if (q.answer.includes(i)) cls += ' correct';
+      else if (selected.includes(i) && !q.answer.includes(i)) cls += ' wrong';
+    } else {
+      if (selected.includes(i)) cls += ' selected';
+    }
+
+    html += `<button class="${cls}" ${disAttr} onclick="selectOption(${i})" id="opt-${i}">
+      <span class="option-letter">${letters[i]}</span>
+      ${escHtml(opt)}
+    </button>`;
+  });
+
+  html += `</div>`;
+
+  // Multi submit button
+  if (isMulti && !alreadySubmitted) {
+    html += `<div class="multi-submit-row">
+      <button class="btn btn-primary" onclick="submitAnswer()" id="multi-submit" style="margin-top:10px;">Check Answer</button>
+    </div>`;
+  }
+
+  // Feedback
+  if (alreadySubmitted) {
+    const correct = arraysMatch(selected.sort(), [...q.answer].sort());
+    const feedCls = correct ? 'correct' : 'incorrect';
+    const feedIcon = correct ? '✓ Correct!' : '✗ Incorrect';
+    html += `<div class="feedback-box ${feedCls}">
+      <strong>${feedIcon}</strong> ${escHtml(q.explanation)}
+    </div>`;
+  }
+
+  html += `</div>`;
+
+  document.getElementById('question-container').innerHTML = html;
+}
+
+function selectOption(i) {
+  if (submitted[currentIndex]) return;
+  const q = currentQuestions[currentIndex];
+  if (!userAnswers[currentIndex]) userAnswers[currentIndex] = [];
+
+  if (q.multi) {
+    // Toggle selection
+    const idx = userAnswers[currentIndex].indexOf(i);
+    if (idx === -1) userAnswers[currentIndex].push(i);
+    else userAnswers[currentIndex].splice(idx, 1);
+    // Visual feedback without submitting
+    renderQuestion();
+  } else {
+    // Single answer — auto-submit
+    userAnswers[currentIndex] = [i];
+    submitted[currentIndex] = true;
+    renderQuestion();
+  }
+}
+
+function submitAnswer() {
+  // Called by multi-select "Check Answer" button
+  if (!userAnswers[currentIndex] || userAnswers[currentIndex].length === 0) {
+    alert('Please select at least one answer.');
+    return;
+  }
+  submitted[currentIndex] = true;
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if (!submitted[currentIndex]) {
+    if (currentQuestions[currentIndex].multi) {
+      if (confirm('You have not submitted your answer yet. Skip this question?')) {
+        submitted[currentIndex] = true;
+        userAnswers[currentIndex] = userAnswers[currentIndex] || [];
+      } else return;
+    }
+  }
+  if (currentIndex < currentQuestions.length - 1) {
+    currentIndex++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function prevQuestion() {
+  if (currentIndex > 0) {
+    currentIndex--;
+    renderQuestion();
+  }
+}
+
+/* =============================================
+   RESULTS
+============================================= */
+function showResults() {
+  stopTimer();
+  document.getElementById('quiz-active').style.display = 'none';
+  document.getElementById('quiz-results').style.display = '';
+
+  let correct = 0;
+  currentQuestions.forEach((q, idx) => {
+    const sel = userAnswers[idx] || [];
+    if (arraysMatch(sel.sort(), [...q.answer].sort())) correct++;
+  });
+
+  const total = currentQuestions.length;
+  const pct = Math.round((correct / total) * 100);
+
+  document.getElementById('results-score').textContent = `${pct}%`;
+  document.getElementById('results-label').textContent = `${correct} of ${total} correct`;
+  document.getElementById('stat-correct').textContent = `✓ ${correct} Correct`;
+  document.getElementById('stat-wrong').textContent = `✗ ${total - correct} Wrong`;
+  document.getElementById('stat-time').textContent = `⏱ ${formatTime(timerSeconds)}`;
+}
+
+function retryQuiz() {
+  userAnswers = {};
+  submitted = {};
+  currentIndex = 0;
+  timerSeconds = 0;
+  updateTimerDisplay();
+  stopTimer();
+  timerRunning = false;
+  document.getElementById('btn-timer-toggle').textContent = '⏱ Start Timer';
+  document.getElementById('timer-bar').classList.remove('timer-running');
+  document.getElementById('quiz-active').style.display = '';
+  document.getElementById('quiz-results').style.display = 'none';
+  renderQuestion();
+}
+
+function retryShuffled() {
+  shuffle(currentQuestions);
+  retryQuiz();
+}
+
+function confirmExit() {
+  if (confirm('Exit quiz? Progress will be lost.')) {
+    stopTimer();
+    showView('home');
+  }
+}
+
+/* =============================================
+   REVIEWER
+============================================= */
+function renderReviewer() {
+  const search = (document.getElementById('reviewer-search')?.value || '').toLowerCase();
+  const tag = reviewerFilterTag;
+
+  let filtered = REVIEWER_TERMS.filter(t => {
+    const matchTag = tag === 'all' || t.tag === tag;
+    const matchSearch = !search || t.name.toLowerCase().includes(search) || t.def.toLowerCase().includes(search);
+    return matchTag && matchSearch;
+  });
+
+  document.getElementById('reviewer-count').textContent = `${filtered.length} terms`;
+
+  const container = document.getElementById('reviewer-list');
+  if (filtered.length === 0) {
+    container.innerHTML = `<div style="color:var(--muted);text-align:center;padding:40px;">No terms found.</div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(t => `
+    <div class="term-card">
+      <div class="term-label">
+        <div class="term-name">${escHtml(t.name)}</div>
+        <span class="term-tag ${t.tag}">${escHtml(t.tag)}</span>
+      </div>
+      <div class="term-def">${escHtml(t.def)}</div>
+    </div>
+  `).join('');
+}
+
+function filterReviewer() { renderReviewer(); }
+
+function setReviewerFilter(tag, btn) {
+  reviewerFilterTag = tag;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderReviewer();
+}
+
+/* =============================================
+   UTILITIES
+============================================= */
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function arraysMatch(a, b) {
+  if (a.length !== b.length) return false;
+  const sa = [...a].sort((x,y)=>x-y);
+  const sb = [...b].sort((x,y)=>x-y);
+  return sa.every((v,i) => v === sb[i]);
+}
+
+function escHtml(str) {
+  return String(str)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;')
+    .replace(/'/g,'&#39;');
+}
+
+/* =============================================
+   INIT
+============================================= */
+function init() {
+  document.getElementById('count-part1').textContent = `${QUESTIONS_PART1.length} questions`;
+  document.getElementById('count-part2').textContent = `${QUESTIONS_PART2.length} questions`;
+  document.getElementById('count-combined').textContent = `${QUESTIONS_PART1.length + QUESTIONS_PART2.length} questions`;
+}
+
+init();
+</script>
+</body>
+</html>
